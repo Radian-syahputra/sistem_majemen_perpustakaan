@@ -2,6 +2,10 @@ import java.util.Scanner;
 import ui.Menu;
 import service.BukuService;
 import service.SearchingService;
+import service.PeminjamanService;
+import service.SortingService;
+import service.LaporanService;
+import service.FileService;
 
 public class Main {
     public static void main(String[] args) {
@@ -35,19 +39,19 @@ public class Main {
                     break;
                 case 6:
                     // Pinjam Buku
-                    System.out.println("Program Perpustakaan Sederhana");
+                    PeminjamanService.pinjamBuku();
                     break;
                 case 7:
                     // Kembalikan Buku
-                    System.out.println("Program Perpustakaan Sederhana");
+                    PeminjamanService.kembalikanBuku();
                     break;
                 case 8:
                     // Urutkan Buku
-                    System.out.println("Program Perpustakaan Sederhana");
+                    SortingService.urutkanBuku();
                     break;
                 case 9:
                     // Laporan Peminjaman
-                    System.out.println("Program Perpustakaan Sederhana");
+                    LaporanService.tampilkanLaporan();
                     break;
                 case 10:
                     System.out.println("Terima kasih telah menggunakan sistem perpustakaan.");
@@ -55,6 +59,9 @@ public class Main {
                 default:
                     System.out.println("Pilihan tidak valid. Silakan coba lagi.");
             }
+
+            FileService.simpanData();
+
         } while (pilihan != 10);   
 
         input.close();

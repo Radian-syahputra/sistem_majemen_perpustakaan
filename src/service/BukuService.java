@@ -6,8 +6,7 @@ import util.InputHelper;
 public final class BukuService {
     private BukuService() {
     }
-
-   
+    
     // Method Cetak buku gunakan istilah DRY
     public static void cetakBuku(int index) {
         if (index < 0 || index >= DataPerpustakaan.jumlahBuku) {
