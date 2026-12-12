@@ -1,7 +1,4 @@
 package service;
-
-import javax.xml.crypto.Data;
-
 import config.Konstanta;
 import data.DataPerpustakaan;
 import util.InputHelper;
@@ -28,7 +25,7 @@ public final class BukuService {
         }
 
         int jumlahTersedia = DataPerpustakaan.stock[index] - DataPerpustakaan.diPinjam[index];
-        System.out.println("No -" + (index + 1) + ":");
+        System.out.println("No - " + (index + 1) + ":");
         System.out.println("Kode Buku: " + DataPerpustakaan.daftarBuku[index]);
         System.out.println("Judul Buku: " + DataPerpustakaan.judul[index]);
         System.out.println("Penulis Buku: " + DataPerpustakaan.penulis[index]);
@@ -72,6 +69,7 @@ public final class BukuService {
             return;
         }
 
+        System.out.println("---------------------------");
         System.out.println("Daftar Buku:");
 
         for (int i = 0; i < DataPerpustakaan.jumlahBuku; i++) {
@@ -108,6 +106,69 @@ public final class BukuService {
             System.out.println("Buku dengan keyword '" + keyword + "' tidak ditemukan.");
         }
 
+    }
+
+    // ubah atau mengupdate buku
+    public static void ubahBuku() {
+        if (DataPerpustakaan.jumlahBuku == 0) {
+            System.out.println("Tidak ada buku yang tersedia.");
+            return;
+        }
+
+        String kode = InputHelper.bacaString("Masukkan Kode Buku Yang Ingin Di Ubah: ");
+        int index = cariIndexKode(kode);
+        if (index == -1) {
+            System.out.println("Buku dengan kode '" + kode + "' tidak ditemukan.");
+            return;
+        }
+
+        cetakBuku(index);
+        System.out.println("Masukkan data baru : ");
+        System.out.println("-----------------------------");
+        DataPerpustakaan.judul[index] = InputHelper.bacaString("Judul Buku Baru: ");
+        DataPerpustakaan.penulis[index] = InputHelper.bacaString("Penulis Buku Baru: ");
+        DataPerpustakaan.tahun[index] = InputHelper.bacaTahun("Tahun Terbit Baru: ");
+
+        int stokBaru = InputHelper.bacaAngkaPositif("Jumlah Stock Buku Baru: ");
+        while (stokBaru < DataPerpustakaan.diPinjam[index]) {
+            System.out.println("Jumlah stock baru tidak boleh kurang dari jumlah buku yang sedang dipinjam (" + DataPerpustakaan.diPinjam[index] + "). Silakan masukkan jumlah stock baru yang valid.");
+            stokBaru = InputHelper.bacaAngkaPositif("Jumlah Stock Buku Baru: ");
+        }
+        DataPerpustakaan.stock[index] = stokBaru;
+        System.out.println("Buku berhasil diubah.");
+    }
+
+
+    // hapus atau delete buku
+    public static void hapusBuku() {
+        if(DataPerpustakaan.jumlahBuku == 0) {
+            System.out.println("Tidak ada buku yang tersedia.");
+            return;
+        }
+
+        String kode = InputHelper.bacaString("Masukkan Kode Buku Yang Ingin Di Hapus: ");
+        int index = cariIndexKode(kode);
+        if(index == -1) {
+            System.out.println("Buku dengan kode '" + kode + "' tidak ditemukan.");
+            return;
+        }
+
+        if (DataPerpustakaan.diPinjam[index] > 0) {
+            System.out.println("Buku dengan kode '" + kode + "' tidak dapat dihapus karena sedang dipinjam.");
+            return;
+        }
+
+        // Menghapus buku dengan menggeser elemen-elemen setelahnya ke kiri
+        for (int i = index; i < DataPerpustakaan.jumlahBuku - 1; i++) {
+            DataPerpustakaan.daftarBuku[i] = DataPerpustakaan.daftarBuku[i + 1];
+            DataPerpustakaan.judul[i] = DataPerpustakaan.judul[i + 1];
+            DataPerpustakaan.penulis[i] = DataPerpustakaan.penulis[i + 1];
+            DataPerpustakaan.tahun[i] = DataPerpustakaan.tahun[i + 1];
+            DataPerpustakaan.stock[i] = DataPerpustakaan.stock[i + 1];
+            DataPerpustakaan.diPinjam[i] = DataPerpustakaan.diPinjam[i + 1];
+        }
+        DataPerpustakaan.jumlahBuku--;
+        System.out.println("Buku dengan kode '" + kode + "' berhasil dihapus.");
     }
      
 }

@@ -18,19 +18,19 @@ public class Main {
                     break;
                 case 2:
                     // Lihat Daftar Buku
-                    System.out.println("Program Perpustakaan Sederhana");
+                    BukuService.tampilkanBuku();
                     break;
                 case 3:
                     // Cari Buku
-                    System.out.println("Program Perpustakaan Sederhana");
+                    BukuService.cariBuku();
                     break;
                 case 4:
                     // Ubah Buku
-                    System.out.println("Program Perpustakaan Sederhana");
+                    BukuService.ubahBuku();
                     break;
                 case 5:
                     // Hapus Buku
-                    System.out.println("Program Perpustakaan Sederhana");
+                    BukuService.hapusBuku();
                     break;
                 case 6:
                     // Pinjam Buku
