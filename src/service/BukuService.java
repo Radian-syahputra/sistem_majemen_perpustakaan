@@ -7,16 +7,7 @@ public final class BukuService {
     private BukuService() {
     }
 
-    // Linear search: mengembalikan index buku, atau -1 kalau tidak ada -> big O(n)
-    public static int cariIndexKode(String Kode) {
-        for (int i = 0; i < DataPerpustakaan.jumlahBuku; i++) {
-            if (DataPerpustakaan.daftarBuku[i].equals(Kode)) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
+   
     // Method Cetak buku gunakan istilah DRY
     public static void cetakBuku(int index) {
         if (index < 0 || index >= DataPerpustakaan.jumlahBuku) {
@@ -44,7 +35,7 @@ public final class BukuService {
         }
 
         String kode = InputHelper.bacaString("Kode Buku : ");
-        if(cariIndexKode(kode) != -1) {
+        if(SearchingService.cariIndexKode(kode) != -1) {
             System.out.println("Kode buku sudah ada. Tidak dapat menambahkan buku baru.");
             return;
         }
@@ -77,37 +68,6 @@ public final class BukuService {
         }
     }
 
-    public static void cariBuku() {
-        if (DataPerpustakaan.jumlahBuku == 0) {
-            System.out.println("Tidak ada buku yang tersedia.");
-            return;
-        }
-
-        System.out.println("1. Cari Buku Berdasarkan Kode");
-        System.out.println("2. Cari Buku Berdasarkan Judul");
-        int pilihan = InputHelper.bacaPilihan(1, 2);
-        String keyword = InputHelper.bacaString("Masukkan keyword pencarian: ");
-        boolean ditemukan = false;
-
-        for (int i = 0; i < DataPerpustakaan.jumlahBuku; i++) {
-            boolean cocok;
-            if (pilihan == 1) {
-                cocok = DataPerpustakaan.daftarBuku[i].equalsIgnoreCase(keyword);
-            } else {
-                cocok = DataPerpustakaan.judul[i].toLowerCase().contains(keyword.toLowerCase());
-            }
-
-            if (cocok) {
-                cetakBuku(i);
-                ditemukan = true;
-            }
-        }
-        if (!ditemukan) {
-            System.out.println("Buku dengan keyword '" + keyword + "' tidak ditemukan.");
-        }
-
-    }
-
     // ubah atau mengupdate buku
     public static void ubahBuku() {
         if (DataPerpustakaan.jumlahBuku == 0) {
@@ -116,7 +76,7 @@ public final class BukuService {
         }
 
         String kode = InputHelper.bacaString("Masukkan Kode Buku Yang Ingin Di Ubah: ");
-        int index = cariIndexKode(kode);
+        int index = SearchingService.cariIndexKode(kode);
         if (index == -1) {
             System.out.println("Buku dengan kode '" + kode + "' tidak ditemukan.");
             return;
@@ -147,12 +107,12 @@ public final class BukuService {
         }
 
         String kode = InputHelper.bacaString("Masukkan Kode Buku Yang Ingin Di Hapus: ");
-        int index = cariIndexKode(kode);
+        int index = SearchingService.cariIndexKode(kode);
         if(index == -1) {
             System.out.println("Buku dengan kode '" + kode + "' tidak ditemukan.");
             return;
         }
-
+ 
         if (DataPerpustakaan.diPinjam[index] > 0) {
             System.out.println("Buku dengan kode '" + kode + "' tidak dapat dihapus karena sedang dipinjam.");
             return;

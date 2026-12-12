@@ -1,6 +1,7 @@
 import java.util.Scanner;
 import ui.Menu;
 import service.BukuService;
+import service.SearchingService;
 
 public class Main {
     public static void main(String[] args) {
@@ -22,7 +23,7 @@ public class Main {
                     break;
                 case 3:
                     // Cari Buku
-                    BukuService.cariBuku();
+                    SearchingService.cariBuku();
                     break;
                 case 4:
                     // Ubah Buku
