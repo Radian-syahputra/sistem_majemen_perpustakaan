@@ -17,7 +17,7 @@ public final class SortingService {
 
         System.out.println("Pilih metode pengurutan:");
         System.out.println("1. Urutkan berdasarkan Judul (Ascending)");
-        System.out.println("2. Urutkan berdasarkan Tahun (Lama ke Baru)");
+        System.out.println("2. Urutkan berdasarkan Tahun (Baru Ke Lama)");
         int pilihan = InputHelper.bacaPilihan(1, 2);
 
         for (int i = 0; i < DataPerpustakaan.jumlahBuku - 1; i++) {
