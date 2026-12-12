@@ -44,5 +44,28 @@ public final class BukuService {
 
         System.out.println("Buku berhasil ditambahkan.");
     }
+
+    public static void tampilkanBuku() {
+        if (DataPerpustakaan.jumlahBuku == 0) {
+            System.out.println("Tidak ada buku yang tersedia.");
+            return;
+        }
+
+        System.out.println("Daftar Buku:");
+
+        for (int i = 0; i < DataPerpustakaan.jumlahBuku; i++) {
+
+            int jumlahTersedia = DataPerpustakaan.stock[i] - DataPerpustakaan.diPinjam[i];
+            System.out.println("No -" + (i + 1));
+            System.out.println("Kode Buku: " + DataPerpustakaan.daftarBuku[i]);
+            System.out.println("Judul Buku: " + DataPerpustakaan.judul[i]);
+            System.out.println("Penulis Buku: " + DataPerpustakaan.penulis[i]);
+            System.out.println("Tahun Terbit: " + DataPerpustakaan.tahun[i]);
+            System.out.println("Jumlah Stock Buku: " + DataPerpustakaan.stock[i]);
+            System.out.println("Jumlah Buku Dipinjam: " + DataPerpustakaan.diPinjam[i]);
+            System.out.println("Jumlah Buku Tersedia: " + jumlahTersedia);
+            System.out.println("---------------------------");
+        }
+    }
      
 }
