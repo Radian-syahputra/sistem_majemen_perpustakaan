@@ -10,7 +10,7 @@ public final class SearchingService {
     // Linear search: mengembalikan index buku, atau -1 kalau tidak ada -> big O(n)
     public static int cariIndexKode(String Kode) {
         for (int i = 0; i < DataPerpustakaan.jumlahBuku; i++) {
-            if (DataPerpustakaan.daftarBuku[i].equals(Kode)) {
+            if (DataPerpustakaan.daftarBuku[i].equalsIgnoreCase(Kode)) {
                 return i;
             }
         }
@@ -38,9 +38,10 @@ public final class SearchingService {
             }
 
             if (cocok) {
-                BukuService.cetakBuku(i);
-                ditemukan = true;
+                BukuService.cetakHeader();
             }
+            BukuService.cetakBuku(i);
+            ditemukan = true;
         }
         if (!ditemukan) {
             System.out.println("Buku dengan keyword '" + keyword + "' tidak ditemukan.");

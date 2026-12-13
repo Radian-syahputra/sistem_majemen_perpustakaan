@@ -1,22 +1,19 @@
-import java.util.Scanner;
 import ui.Menu;
 import service.BukuService;
 import service.SearchingService;
 import service.PeminjamanService;
 import service.SortingService;
 import service.LaporanService;
+import util.InputHelper;
 import service.FileService;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
         int pilihan = 0;
-
+        FileService.bacaData(); // Membaca data dari file saat program dijalankan
         do {
             Menu.tampilMenu();
-            System.out.print("Masukkan pilihan Anda: ");
-            pilihan = Integer.parseInt(input.nextLine());
-
+            pilihan = InputHelper.bacaPilihan(1, 10);
             switch (pilihan) {
                 case 1:
                     BukuService.tambahBuku();
@@ -61,9 +58,6 @@ public class Main {
             }
 
             FileService.simpanData();
-
         } while (pilihan != 10);   
-
-        input.close();
     }
 }

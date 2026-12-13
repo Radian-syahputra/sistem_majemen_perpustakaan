@@ -32,7 +32,7 @@ public final class LaporanService {
         System.out.println("Total Buku Tersedia: " + (totalStock - totalDipinjam));
         System.out.printf("Persentase Buku Dipinjam: %.2f%%\n", persentaseDipinjam);
         System.out.println("===============================================================");
-
+        
         System.out.println("\n Buku Yang Sedang Dipinjam:");
         if (totalDipinjam == 0) {
             System.out.println("Tidak ada buku yang sedang dipinjam.");
